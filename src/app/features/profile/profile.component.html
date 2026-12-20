@@ -1,0 +1,154 @@
+<div class="profile-page">
+
+  @if (loadError()) {
+    <div class="alert alert-error" role="alert">⚠️ {{ loadError() }}</div>
+  }
+
+  <div class="profile-layout">
+
+    <!-- ── Left: identity card ───────────────────────────────────────── -->
+    <aside class="identity-card">
+
+      <!-- Photo section -->
+      <div class="photo-wrapper">
+        @if (photoUrl()) {
+          <img [src]="photoUrl()!" alt="Profile photo" class="profile-photo" />
+        } @else {
+          <div class="photo-placeholder" aria-hidden="true">
+            {{ user()?.firstName?.[0] ?? '?' }}{{ user()?.lastName?.[0] ?? '' }}
+          </div>
+        }
+      </div>
+
+      <div class="photo-actions">
+        <label class="btn-photo-upload" for="photoInput" title="Upload a photo">
+          📷 {{ photoUrl() ? 'Change photo' : 'Add photo' }}
+        </label>
+        <input
+          id="photoInput"
+          type="file"
+          accept="image/*"
+          class="hidden-file-input"
+          (change)="onFileSelected($event)"
+        />
+        @if (photoUrl()) {
+          <button class="btn-photo-remove" (click)="removePhoto()" title="Remove photo">
+            🗑️ Remove
+          </button>
+        }
+      </div>
+
+      <!-- Identity info -->
+      @if (user()) {
+        <div class="identity-info">
+          <h2 class="user-name">{{ user()!.firstName }} {{ user()!.lastName }}</h2>
+          <span class="role-badge role-{{ user()!.role.toLowerCase() }}">
+            {{ roleLabel }}
+          </span>
+          <p class="user-email">{{ user()!.email }}</p>
+        </div>
+
+        <ul class="meta-list">
+          <li>
+            <span class="meta-label">Status</span>
+            <span class="status-badge" [class.active]="user()!.enabled">
+              {{ user()!.enabled ? 'Active' : 'Disabled' }}
+            </span>
+          </li>
+          <li>
+            <span class="meta-label">Member since</span>
+            <span>{{ formatDate(user()!.createdAt) }}</span>
+          </li>
+        </ul>
+      } @else if (!loadError()) {
+        <div class="skeleton-block"></div>
+        <div class="skeleton-block short"></div>
+      }
+    </aside>
+
+    <!-- ── Right: edit form ──────────────────────────────────────────── -->
+    <section class="edit-section">
+      <h3 class="section-title">Edit Profile</h3>
+
+      @if (saveMsg()) {
+        <div class="alert alert-success" role="status">✅ {{ saveMsg() }}</div>
+      }
+      @if (saveError()) {
+        <div class="alert alert-error" role="alert">⚠️ {{ saveError() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="firstName">First name</label>
+            <input
+              id="firstName"
+              type="text"
+              formControlName="firstName"
+              [class.invalid]="firstName.invalid && firstName.touched"
+            />
+            @if (firstName.invalid && firstName.touched) {
+              <span class="field-error">First name is required.</span>
+            }
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last name</label>
+            <input
+              id="lastName"
+              type="text"
+              formControlName="lastName"
+              [class.invalid]="lastName.invalid && lastName.touched"
+            />
+            @if (lastName.invalid && lastName.touched) {
+              <span class="field-error">Last name is required.</span>
+            }
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone <span class="optional">(optional)</span></label>
+          <input
+            id="phone"
+            type="tel"
+            formControlName="phone"
+            placeholder="+1 555 000 1234"
+            [class.invalid]="phone.invalid && phone.touched"
+          />
+          @if (phone.invalid && phone.touched) {
+            <span class="field-error">Phone must be 30 characters or fewer.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="address">Address <span class="optional">(optional)</span></label>
+          <input
+            id="address"
+            type="text"
+            formControlName="address"
+            placeholder="123 Main Street"
+            [class.invalid]="address.invalid && address.touched"
+          />
+          @if (address.invalid && address.touched) {
+            <span class="field-error">Address must be 255 characters or fewer.</span>
+          }
+        </div>
+
+        <div class="form-hint">
+          <span>🔒 Email and role can only be changed by an administrator.</span>
+        </div>
+
+        <button type="submit" class="btn-primary" [disabled]="saving()">
+          @if (saving()) {
+            <span class="spinner"></span> Saving…
+          } @else {
+            Save changes
+          }
+        </button>
+
+      </form>
+    </section>
+
+  </div>
+</div>

@@ -1,0 +1,143 @@
+<div class="auth-page">
+  <div class="auth-card">
+
+    <div class="auth-header">
+      <div class="auth-logo">🐾</div>
+      <h1>Create account</h1>
+      <p>Join PetConnect today</p>
+    </div>
+
+    @if (errorMsg) {
+      <div class="alert alert-error" role="alert">
+        <span class="alert-icon">⚠️</span> {{ errorMsg }}
+      </div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+      <!-- Name row -->
+      <div class="form-row">
+        <div class="form-group">
+          <label for="firstName">First name</label>
+          <input
+            id="firstName"
+            type="text"
+            formControlName="firstName"
+            placeholder="Jane"
+            autocomplete="given-name"
+            [class.invalid]="firstName.invalid && firstName.touched"
+          />
+          @if (firstName.invalid && firstName.touched) {
+            <span class="field-error">First name is required.</span>
+          }
+        </div>
+
+        <div class="form-group">
+          <label for="lastName">Last name</label>
+          <input
+            id="lastName"
+            type="text"
+            formControlName="lastName"
+            placeholder="Doe"
+            autocomplete="family-name"
+            [class.invalid]="lastName.invalid && lastName.touched"
+          />
+          @if (lastName.invalid && lastName.touched) {
+            <span class="field-error">Last name is required.</span>
+          }
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email address</label>
+        <input
+          id="email"
+          type="email"
+          formControlName="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+          [class.invalid]="email.invalid && email.touched"
+        />
+        @if (email.invalid && email.touched) {
+          <span class="field-error">
+            {{ email.errors?.['required'] ? 'Email is required.' : 'Enter a valid email address.' }}
+          </span>
+        }
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-wrapper">
+          <input
+            id="password"
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            placeholder="Min 8 chars, upper, lower, digit, symbol"
+            autocomplete="new-password"
+            [class.invalid]="password.invalid && password.touched"
+          />
+          <button type="button" class="toggle-pw" (click)="togglePassword()" aria-label="Toggle password visibility">
+            {{ showPassword ? '🙈' : '👁️' }}
+          </button>
+        </div>
+        @if (password.invalid && password.touched) {
+          <span class="field-error">
+            @if (password.errors?.['required']) {
+              Password is required.
+            } @else {
+              At least 8 characters with uppercase, lowercase, digit, and special character (@$!%*?&_#^).
+            }
+          </span>
+        }
+      </div>
+
+      <!-- Phone (optional) -->
+      <div class="form-group">
+        <label for="phone">Phone <span class="optional">(optional)</span></label>
+        <input
+          id="phone"
+          type="tel"
+          formControlName="phone"
+          placeholder="+1 555 000 1234"
+          autocomplete="tel"
+          [class.invalid]="phone.invalid && phone.touched"
+        />
+        @if (phone.invalid && phone.touched) {
+          <span class="field-error">Phone must be 30 characters or fewer.</span>
+        }
+      </div>
+
+      <!-- Address (optional) -->
+      <div class="form-group">
+        <label for="address">Address <span class="optional">(optional)</span></label>
+        <input
+          id="address"
+          type="text"
+          formControlName="address"
+          placeholder="123 Main Street"
+          autocomplete="street-address"
+          [class.invalid]="address.invalid && address.touched"
+        />
+        @if (address.invalid && address.touched) {
+          <span class="field-error">Address must be 255 characters or fewer.</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-primary" [disabled]="loading">
+        @if (loading) {
+          <span class="spinner"></span> Creating account…
+        } @else {
+          Create account
+        }
+      </button>
+
+    </form>
+
+    <p class="auth-footer">
+      Already have an account? <a routerLink="/login">Sign in</a>
+    </p>
+
+  </div>
+</div>
