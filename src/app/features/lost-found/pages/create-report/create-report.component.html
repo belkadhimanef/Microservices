@@ -1,0 +1,94 @@
+<div class="page">
+  <div class="form-card">
+
+    <div class="form-header">
+      <a routerLink="/lost-found" class="back-link">← Back</a>
+      <h1>New Report</h1>
+      <p>Fill in the details to publish a lost or found animal report.</p>
+    </div>
+
+    @if (error()) {
+      <div class="alert-error">{{ error() }}</div>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="submit()">
+
+      <!-- Type toggle -->
+      <div class="type-toggle">
+        <label class="type-option" [class.active]="f['type'].value === 'LOST'">
+          <input type="radio" formControlName="type" value="LOST" />
+          🔴 Lost
+        </label>
+        <label class="type-option" [class.active]="f['type'].value === 'FOUND'">
+          <input type="radio" formControlName="type" value="FOUND" />
+          🟢 Found
+        </label>
+      </div>
+
+      <!-- Row 1 -->
+      <div class="form-row">
+        <div class="field">
+          <label>Animal Name <span class="req">*</span></label>
+          <input type="text" formControlName="nomAnimal" placeholder="e.g. Max" />
+          @if (f['nomAnimal'].invalid && f['nomAnimal'].touched) {
+            <span class="field-error">Animal name is required</span>
+          }
+        </div>
+        <div class="field">
+          <label>Species <span class="req">*</span></label>
+          <input type="text" formControlName="espece" placeholder="e.g. Dog, Cat…" />
+          @if (f['espece'].invalid && f['espece'].touched) {
+            <span class="field-error">Species is required</span>
+          }
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="field">
+        <label>Description</label>
+        <textarea formControlName="description" rows="3" placeholder="Color, size, special marks…"></textarea>
+      </div>
+
+      <!-- Contact -->
+      <div class="field">
+        <label>Contact</label>
+        <input type="text" formControlName="contact" placeholder="Phone number or email" />
+      </div>
+
+      <!-- Location -->
+      <div class="field">
+        <label>Address <span class="req">*</span></label>
+        <input type="text" formControlName="adresse" placeholder="Street, city…" />
+        @if (f['adresse'].invalid && f['adresse'].touched) {
+          <span class="field-error">Address is required</span>
+        }
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Latitude (optional)</label>
+          <input type="number" step="any" formControlName="latitude" placeholder="e.g. 48.8566" />
+        </div>
+        <div class="field">
+          <label>Longitude (optional)</label>
+          <input type="number" step="any" formControlName="longitude" placeholder="e.g. 2.3522" />
+        </div>
+      </div>
+
+      <!-- Photos -->
+      <div class="field">
+        <label>Photos (max 5, JPEG/PNG/WebP, 5 MB each)</label>
+        <input type="file" multiple accept="image/jpeg,image/png,image/webp" (change)="onFilesSelected($event)" />
+        @if (selectedFiles.length > 0) {
+          <span class="file-hint">{{ selectedFiles.length }} file(s) selected</span>
+        }
+      </div>
+
+      <button type="submit" class="btn-submit" [disabled]="loading() || uploadingPhotos()">
+        @if (loading() || uploadingPhotos()) { Publishing… }
+        @else { Publish Report }
+      </button>
+
+    </form>
+  </div>
+</div>

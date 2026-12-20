@@ -1,0 +1,53 @@
+> Building...
+√ Building...
+Browser bundles     
+Initial chunk files  | Names                     |  Raw size
+chunk-OF26AXHU.js    | -                         |   1.52 MB | 
+main.js              | main                      |  15.20 kB | 
+chunk-A2VC7ZBL.js    | -                         |   3.75 kB | 
+styles.css           | styles                    | 475 bytes | 
+
+                     | Initial total             |   1.53 MB
+
+Lazy chunk files     | Names                     |  Raw size
+chunk-TNR7UPQP.js    | -                         | 170.08 kB | 
+chunk-7WZFMHD4.js    | profile-component         |  39.01 kB | 
+chunk-QXRJ32QZ.js    | lost-found-home-component |  33.26 kB | 
+chunk-ZQYVGUWU.js    | report-detail-component   |  29.23 kB | 
+chunk-LMALO4V3.js    | my-reports-component      |  27.89 kB | 
+chunk-FONIPOOX.js    | register-component        |  27.06 kB | 
+chunk-Y5PPOE3W.js    | create-report-component   |  23.46 kB | 
+chunk-UQEQLYFP.js    | edit-report-component     |  22.93 kB | 
+chunk-QTYGPAEP.js    | login-component           |  17.78 kB | 
+chunk-UEKX34S3.js    | -                         |   2.72 kB | 
+
+
+Server bundles      
+Initial chunk files  | Names                     |  Raw size
+server.mjs           | server                    |   2.44 MB | 
+chunk-OLSN2GP7.mjs   | -                         |   1.51 MB | 
+polyfills.server.mjs | polyfills.server          | 534.57 kB | 
+main.server.mjs      | main.server               | 143.12 kB | 
+chunk-EG5UDOOO.mjs   | -                         |   3.77 kB | 
+chunk-2LWKHUQ2.mjs   | -                         |   3.33 kB | 
+chunk-LEH5XX4U.mjs   | -                         |   2.06 kB | 
+
+Lazy chunk files     | Names                     |  Raw size
+chunk-XJQW5BBC.mjs   | -                         | 170.10 kB | 
+chunk-DQ2C7DI7.mjs   | xhr2                      |  40.13 kB | 
+chunk-UXKTHKEQ.mjs   | xhr2                      |  40.04 kB | 
+chunk-36LKLHCK.mjs   | profile-component         |  39.03 kB | 
+chunk-Y2EYEYYY.mjs   | lost-found-home-component |  33.28 kB | 
+chunk-SC3QNKLA.mjs   | report-detail-component   |  29.25 kB | 
+chunk-KNEIYQZO.mjs   | my-reports-component      |  27.91 kB | 
+chunk-UIGCNQD6.mjs   | register-component        |  27.08 kB | 
+chunk-JTRGQAEI.mjs   | create-report-component   |  23.48 kB | 
+chunk-UHS2W7MC.mjs   | edit-report-component     |  22.95 kB | 
+chunk-5SWVUZ5L.mjs   | login-component           |  17.80 kB | 
+chunk-LWJO5JM4.mjs   | -                         |   2.71 kB | 
+
+Prerendered 0 static routes.
+Application bundle generation complete. [4.866 seconds] - 2026-12-20T17:53:06.748Z
+
+Output location: C:\Users\asus\Desktop\MicroserviceFront\dist\petconnect-frontend
+

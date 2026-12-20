@@ -1,18 +1,25 @@
 <nav class="navbar">
-  <a class="brand" routerLink="/">
+  <a class="brand" routerLink="/lost-found">
     <span class="brand-icon">🐾</span>
     <span class="brand-name">PetConnect</span>
   </a>
 
   <ul class="nav-links">
+    <li>
+      <a routerLink="/lost-found" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Lost &amp; Found
+      </a>
+    </li>
+
     @if (auth.isLoggedIn()) {
       <li>
-        <span class="nav-greeting">
-          Hi, {{ auth.currentUser()?.firstName }}
-        </span>
+        <a routerLink="/lost-found/my-reports" routerLinkActive="active">My Reports</a>
       </li>
       <li>
         <a routerLink="/profile" routerLinkActive="active">Profile</a>
+      </li>
+      <li>
+        <span class="nav-greeting">Hi, {{ auth.currentUser()?.firstName }}</span>
       </li>
       <li>
         <button class="btn-logout" (click)="logout()">Logout</button>
@@ -22,9 +29,7 @@
         <a routerLink="/login" routerLinkActive="active">Login</a>
       </li>
       <li>
-        <a routerLink="/register" routerLinkActive="active" class="btn-register">
-          Register
-        </a>
+        <a routerLink="/register" routerLinkActive="active" class="btn-register">Register</a>
       </li>
     }
   </ul>
