@@ -1,0 +1,106 @@
+<div class="page">
+
+  <a routerLink="/adoption" class="back-link">← Back to pets</a>
+
+  @if (loading()) {
+    <div class="state-box"><div class="spinner"></div><p>Loading…</p></div>
+  }
+
+  @if (error()) {
+    <div class="alert-error">⚠️ {{ error() }}</div>
+  }
+
+  @if (!loading() && pet()) {
+    <div class="detail-layout">
+
+      <!-- Left: image -->
+      <div class="detail-image-col">
+        @if (pet()!.imageUrl) {
+          <img [src]="pet()!.imageUrl" [alt]="pet()!.name" class="detail-image" />
+        } @else {
+          <div class="detail-image-placeholder">{{ typeEmoji(pet()!.type) }}</div>
+        }
+        <span class="status-pill"
+          [class.pill-available]="pet()!.status === 'AVAILABLE'"
+          [class.pill-pending]="pet()!.status === 'PENDING'"
+          [class.pill-adopted]="pet()!.status === 'ADOPTED'">
+          {{ pet()!.status }}
+        </span>
+      </div>
+
+      <!-- Right: info -->
+      <div class="detail-info-col">
+        <h1 class="pet-name">{{ pet()!.name }}</h1>
+
+        <ul class="pet-facts">
+          <li><span class="fact-label">Type</span><span>{{ pet()!.type | titlecase }}</span></li>
+          @if (pet()!.breed) {
+            <li><span class="fact-label">Breed</span><span>{{ pet()!.breed }}</span></li>
+          }
+          <li><span class="fact-label">Gender</span><span>{{ pet()!.gender === 'MALE' ? '♂ Male' : '♀ Female' }}</span></li>
+          <li><span class="fact-label">Age</span><span>{{ ageLabel(pet()!.ageMonths) }}</span></li>
+        </ul>
+
+        @if (pet()!.description) {
+          <div class="pet-description">
+            <h3>About {{ pet()!.name }}</h3>
+            <p>{{ pet()!.description }}</p>
+          </div>
+        }
+
+        <!-- Shelter owner actions -->
+        @if (isShelterOwner) {
+          <div class="shelter-actions">
+            <button class="btn-primary" (click)="editPet()">✏️ Edit Listing</button>
+            <a [routerLink]="['/adoption/shelter/requests', pet()!.id]" class="btn-secondary">📋 View Requests</a>
+            <button class="btn-danger" [disabled]="deleting()" (click)="deletePet()">
+              {{ deleting() ? 'Deleting…' : '🗑️ Delete' }}
+            </button>
+          </div>
+        }
+
+        <!-- Adoption request form -->
+        @if (canAdopt && isAvailable) {
+          <div class="request-card">
+            <h3>Apply to Adopt {{ pet()!.name }}</h3>
+
+            @if (submitOk()) {
+              <div class="alert-success">{{ submitOk() }}</div>
+            }
+            @if (submitError()) {
+              <div class="alert-error">⚠️ {{ submitError() }}</div>
+            }
+
+            @if (!submitOk()) {
+              <form [formGroup]="form" (ngSubmit)="submitRequest()" novalidate>
+                <div class="form-group">
+                  <label for="message">Message to shelter <span class="optional">(optional)</span></label>
+                  <textarea
+                    id="message"
+                    formControlName="message"
+                    rows="4"
+                    placeholder="Tell the shelter a bit about yourself and why you'd be a great owner…"
+                    [class.invalid]="form.controls.message.invalid && form.controls.message.touched">
+                  </textarea>
+                  @if (form.controls.message.invalid && form.controls.message.touched) {
+                    <span class="field-error">Message must be 500 characters or fewer.</span>
+                  }
+                </div>
+                <button type="submit" class="btn-primary" [disabled]="submitting()">
+                  {{ submitting() ? 'Submitting…' : '🐾 Submit Adoption Request' }}
+                </button>
+              </form>
+            }
+          </div>
+        }
+
+        @if (canAdopt && !isAvailable) {
+          <div class="alert-info">
+            This pet is currently <strong>{{ pet()!.status | lowercase }}</strong> and not accepting new adoption requests.
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+</div>

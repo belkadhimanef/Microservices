@@ -1,0 +1,58 @@
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>📋 My Adoption Requests</h1>
+      <p>Track the status of your adoption applications</p>
+    </div>
+    <a routerLink="/adoption" class="btn-secondary">Browse Pets</a>
+  </div>
+
+  @if (error()) {
+    <div class="alert-error">⚠️ {{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="state-box"><div class="spinner"></div><p>Loading…</p></div>
+  }
+
+  @if (!loading() && !error()) {
+    @if (requests().length === 0) {
+      <div class="state-box">
+        <span class="state-icon">🐾</span>
+        <p>You haven't submitted any adoption requests yet.</p>
+        <a routerLink="/adoption" class="btn-primary">Find a pet to adopt</a>
+      </div>
+    } @else {
+      <div class="card-list">
+        @for (req of requests(); track req.id) {
+          <div class="request-card">
+            <div class="request-main">
+              <div>
+                <h3 class="pet-name">{{ req.petName }}</h3>
+                <p class="request-meta">Submitted {{ formatDate(req.createdAt) }}</p>
+                @if (req.message) {
+                  <p class="request-message">"{{ req.message }}"</p>
+                }
+              </div>
+              <div class="request-right">
+                <span class="badge {{ statusClass(req.status) }}">{{ req.status }}</span>
+                <div class="request-actions">
+                  <a [routerLink]="['/adoption', req.petId]" class="btn-link">View Pet</a>
+                  @if (req.status === 'PENDING') {
+                    <button class="btn-danger-sm"
+                      [disabled]="cancellingId() === req.id"
+                      (click)="cancel(req.id)">
+                      {{ cancellingId() === req.id ? '…' : 'Cancel' }}
+                    </button>
+                  }
+                </div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  }
+
+</div>

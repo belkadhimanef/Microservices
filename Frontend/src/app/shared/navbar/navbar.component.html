@@ -1,0 +1,51 @@
+<nav class="navbar">
+  <a class="brand" routerLink="/lost-found">
+    <span class="brand-icon">🐾</span>
+    <span class="brand-name">PetConnect</span>
+  </a>
+
+  <ul class="nav-links">
+    <li>
+      <a routerLink="/lost-found" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
+        Lost &amp; Found
+      </a>
+    </li>
+    <li>
+      <a routerLink="/adoption" routerLinkActive="active" [routerLinkActiveOptions]="{exact: false}">
+        Adopt a Pet
+      </a>
+    </li>
+
+    @if (auth.isLoggedIn()) {
+      <li>
+        <a routerLink="/lost-found/my-reports" routerLinkActive="active">My Reports</a>
+      </li>
+      @if (auth.currentUser()?.role === 'USER' || auth.currentUser()?.role === 'VETERINARIAN') {
+        <li>
+          <a routerLink="/adoption/my-requests" routerLinkActive="active">My Requests</a>
+        </li>
+      }
+      @if (auth.currentUser()?.role === 'SHELTER') {
+        <li>
+          <a routerLink="/adoption/shelter/my-pets" routerLinkActive="active">My Pets</a>
+        </li>
+      }
+      <li>
+        <a routerLink="/profile" routerLinkActive="active">Profile</a>
+      </li>
+      <li>
+        <span class="nav-greeting">Hi, {{ auth.currentUser()?.firstName }}</span>
+      </li>
+      <li>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </li>
+    } @else {
+      <li>
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+      </li>
+      <li>
+        <a routerLink="/register" routerLinkActive="active" class="btn-register">Register</a>
+      </li>
+    }
+  </ul>
+</nav>

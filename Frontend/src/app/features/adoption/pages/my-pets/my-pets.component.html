@@ -1,0 +1,74 @@
+<div class="page">
+
+  <div class="page-header">
+    <div>
+      <h1>🏠 My Pet Listings</h1>
+      <p>Manage the pets your shelter has listed for adoption</p>
+    </div>
+    <a routerLink="/adoption/shelter/new" class="btn-primary">+ Add Pet</a>
+  </div>
+
+  @if (loading()) {
+    <div class="state-box"><div class="spinner"></div><p>Loading…</p></div>
+  }
+
+  @if (error()) {
+    <div class="alert-error">⚠️ {{ error() }}</div>
+  }
+
+  @if (!loading() && !error()) {
+    @if (pets().length === 0) {
+      <div class="state-box">
+        <span class="state-icon">🐾</span>
+        <p>You haven't listed any pets yet.</p>
+        <a routerLink="/adoption/shelter/new" class="btn-primary">List your first pet</a>
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Pet</th>
+              <th>Type</th>
+              <th>Gender</th>
+              <th>Age</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (pet of pets(); track pet.id) {
+              <tr>
+                <td>
+                  <div class="pet-cell">
+                    @if (pet.imageUrl) {
+                      <img [src]="pet.imageUrl" [alt]="pet.name" class="thumb" />
+                    } @else {
+                      <div class="thumb-placeholder">{{ typeEmoji(pet.type) }}</div>
+                    }
+                    <div>
+                      <span class="pet-name">{{ pet.name }}</span>
+                      @if (pet.breed) { <span class="pet-breed">{{ pet.breed }}</span> }
+                    </div>
+                  </div>
+                </td>
+                <td>{{ pet.type | titlecase }}</td>
+                <td>{{ pet.gender === 'MALE' ? '♂' : '♀' }}</td>
+                <td>{{ ageLabel(pet.ageMonths) }}</td>
+                <td><span class="badge {{ statusClass(pet.status) }}">{{ pet.status }}</span></td>
+                <td>
+                  <div class="action-btns">
+                    <a [routerLink]="['/adoption', pet.id]" class="btn-link">View</a>
+                    <a [routerLink]="['/adoption/shelter/edit', pet.id]" class="btn-link">Edit</a>
+                    <a [routerLink]="['/adoption/shelter/requests', pet.id]" class="btn-link">Requests</a>
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    }
+  }
+
+</div>

@@ -1,0 +1,65 @@
+<div class="page">
+
+  <a routerLink="/adoption/shelter/my-pets" class="back-link">← Back to my pets</a>
+
+  <div class="page-header">
+    <div>
+      <h1>📋 Adoption Requests</h1>
+      <p>Review and manage requests for this pet</p>
+    </div>
+    <a [routerLink]="['/adoption', petId()]" class="btn-secondary">View Pet</a>
+  </div>
+
+  @if (error()) {
+    <div class="alert-error">⚠️ {{ error() }}</div>
+  }
+
+  @if (loading()) {
+    <div class="state-box"><div class="spinner"></div><p>Loading…</p></div>
+  }
+
+  @if (!loading() && !error()) {
+    @if (requests().length === 0) {
+      <div class="state-box">
+        <span class="state-icon">📭</span>
+        <p>No adoption requests for this pet yet.</p>
+      </div>
+    } @else {
+      <div class="card-list">
+        @for (req of requests(); track req.id) {
+          <div class="request-card" [class.card-approved]="req.status === 'APPROVED'" [class.card-rejected]="req.status === 'REJECTED'">
+            <div class="request-top">
+              <div>
+                <p class="applicant-label">Applicant ID <strong>#{{ req.applicantId }}</strong></p>
+                <p class="request-date">{{ formatDate(req.createdAt) }}</p>
+              </div>
+              <span class="badge {{ statusClass(req.status) }}">{{ req.status }}</span>
+            </div>
+
+            @if (req.message) {
+              <div class="message-box">
+                <p>"{{ req.message }}"</p>
+              </div>
+            }
+
+            @if (req.status === 'PENDING') {
+              <div class="action-row">
+                <button class="btn-approve"
+                  [disabled]="actionId() === req.id"
+                  (click)="approve(req.id)">
+                  {{ actionId() === req.id ? 'Processing…' : '✅ Approve' }}
+                </button>
+                <button class="btn-reject"
+                  [disabled]="actionId() === req.id"
+                  (click)="reject(req.id)">
+                  {{ actionId() === req.id ? 'Processing…' : '❌ Reject' }}
+                </button>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    }
+  }
+
+</div>

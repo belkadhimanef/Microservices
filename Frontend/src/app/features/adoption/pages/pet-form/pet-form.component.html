@@ -1,0 +1,108 @@
+<div class="page">
+
+  <a routerLink="/adoption/shelter/my-pets" class="back-link">← Back to my pets</a>
+
+  <div class="form-card">
+    <h1 class="form-title">{{ isEdit() ? '✏️ Edit Pet Listing' : '🐾 Add New Pet' }}</h1>
+
+    @if (loadError()) {
+      <div class="alert-error">⚠️ {{ loadError() }}</div>
+    }
+
+    @if (loading()) {
+      <div class="state-box"><div class="spinner"></div><p>Loading…</p></div>
+    }
+
+    @if (!loading()) {
+      @if (error()) {
+        <div class="alert-error">⚠️ {{ error() }}</div>
+      }
+
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+
+        <!-- Image upload -->
+        <div class="image-upload-area">
+          @if (previewUrl()) {
+            <img [src]="previewUrl()!" alt="Preview" class="image-preview" />
+          } @else {
+            <div class="image-placeholder">
+              <span>📷</span>
+              <p>Upload a photo</p>
+            </div>
+          }
+          <label class="btn-secondary upload-btn" for="imageInput">
+            {{ previewUrl() ? 'Change photo' : 'Choose photo' }}
+          </label>
+          <input id="imageInput" type="file" accept="image/*" class="hidden-input" (change)="onImageSelected($event)" />
+        </div>
+
+        <!-- Name -->
+        <div class="form-group">
+          <label for="name">Pet name *</label>
+          <input id="name" type="text" formControlName="name" placeholder="e.g. Buddy"
+            [class.invalid]="f.name.invalid && f.name.touched" />
+          @if (f.name.invalid && f.name.touched) {
+            <span class="field-error">Name is required (max 100 characters).</span>
+          }
+        </div>
+
+        <!-- Type & Gender row -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="type">Type *</label>
+            <select id="type" formControlName="type">
+              @for (t of petTypes; track t) {
+                <option [value]="t">{{ t | titlecase }}</option>
+              }
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="gender">Gender *</label>
+            <select id="gender" formControlName="gender">
+              @for (g of petGenders; track g) {
+                <option [value]="g">{{ g | titlecase }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Breed & Age row -->
+        <div class="form-row">
+          <div class="form-group">
+            <label for="breed">Breed <span class="optional">(optional)</span></label>
+            <input id="breed" type="text" formControlName="breed" placeholder="e.g. Golden Retriever" />
+          </div>
+
+          <div class="form-group">
+            <label for="ageMonths">Age in months <span class="optional">(optional)</span></label>
+            <input id="ageMonths" type="number" formControlName="ageMonths" min="0" placeholder="e.g. 24" />
+            @if (f.ageMonths.invalid && f.ageMonths.touched) {
+              <span class="field-error">Age must be 0 or greater.</span>
+            }
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div class="form-group">
+          <label for="description">Description <span class="optional">(optional)</span></label>
+          <textarea id="description" formControlName="description" rows="4"
+            placeholder="Tell adopters about this pet's personality, habits, and needs…"
+            [class.invalid]="f.description.invalid && f.description.touched">
+          </textarea>
+          @if (f.description.invalid && f.description.touched) {
+            <span class="field-error">Description must be 1000 characters or fewer.</span>
+          }
+        </div>
+
+        <div class="form-actions">
+          <a routerLink="/adoption/shelter/my-pets" class="btn-secondary">Cancel</a>
+          <button type="submit" class="btn-primary" [disabled]="saving()">
+            {{ saving() ? 'Saving…' : (isEdit() ? 'Save Changes' : 'Create Listing') }}
+          </button>
+        </div>
+
+      </form>
+    }
+  </div>
+</div>

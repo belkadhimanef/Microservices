@@ -1,0 +1,103 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-text">
+      <h1>🐾 Adopt a Pet</h1>
+      <p>Find your perfect companion</p>
+    </div>
+    <div class="header-actions">
+      @if (isShelter) {
+        <a routerLink="/adoption/shelter/my-pets" class="btn-secondary">My Listings</a>
+        <a routerLink="/adoption/shelter/new" class="btn-primary">+ Add Pet</a>
+      } @else {
+        <a routerLink="/adoption/my-requests" class="btn-secondary">My Requests</a>
+      }
+    </div>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <select class="select" [(ngModel)]="filterStatus" (ngModelChange)="search()">
+      <option value="">All statuses</option>
+      <option value="AVAILABLE">Available</option>
+      <option value="PENDING">Pending</option>
+      <option value="ADOPTED">Adopted</option>
+    </select>
+
+    <select class="select" [(ngModel)]="filterType" (ngModelChange)="search()">
+      <option value="">All types</option>
+      @for (t of petTypes; track t) {
+        <option [value]="t">{{ t | titlecase }}</option>
+      }
+    </select>
+
+    <button class="btn-secondary" (click)="reset()">Reset</button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="state-box">
+      <div class="spinner"></div>
+      <p>Loading pets…</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="alert-error">⚠️ {{ error() }}</div>
+  }
+
+  <!-- Results -->
+  @if (!loading() && !error()) {
+    @if (pets().length === 0) {
+      <div class="state-box">
+        <span class="state-icon">🐕</span>
+        <p>No pets found with these filters.</p>
+        <button class="btn-primary" (click)="reset()">Show all available</button>
+      </div>
+    } @else {
+      <p class="result-count">{{ totalItems() }} pet{{ totalItems() !== 1 ? 's' : '' }} found</p>
+
+      <div class="grid">
+        @for (pet of pets(); track pet.id) {
+          <a class="card" [routerLink]="['/adoption', pet.id]">
+            <div class="card-photo">
+              @if (pet.imageUrl) {
+                <img [src]="pet.imageUrl" [alt]="pet.name" />
+              } @else {
+                <div class="card-photo-placeholder">{{ typeEmoji(pet.type) }}</div>
+              }
+              <span class="badge {{ statusClass(pet.status) }}">{{ pet.status }}</span>
+            </div>
+
+            <div class="card-body">
+              <h3 class="card-name">{{ pet.name }}</h3>
+              <p class="card-meta">
+                {{ pet.type | titlecase }}
+                @if (pet.breed) { · {{ pet.breed }} }
+                · {{ pet.gender === 'MALE' ? '♂ Male' : '♀ Female' }}
+                · {{ ageLabel(pet.ageMonths) }}
+              </p>
+              @if (pet.description) {
+                <p class="card-desc">{{ pet.description }}</p>
+              }
+            </div>
+          </a>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <button class="page-btn" [disabled]="currentPage() === 0" (click)="goToPage(currentPage() - 1)">‹</button>
+          @for (p of pages(); track p) {
+            <button class="page-btn" [class.active]="p === currentPage()" (click)="goToPage(p)">{{ p + 1 }}</button>
+          }
+          <button class="page-btn" [disabled]="currentPage() === totalPages() - 1" (click)="goToPage(currentPage() + 1)">›</button>
+        </div>
+      }
+    }
+  }
+
+</div>

@@ -1,0 +1,50 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: adoption-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/petconnect_adoption_db?createDatabaseIfNotExist=true&useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  servlet:
+    multipart:
+      enabled: true
+      max-file-size: 10MB
+      max-request-size: 10MB
+
+# ── JWT (must match the User Service secret exactly) ─────────────────────────
+jwt:
+  secret: ${JWT_SECRET:4d8f3a2b1c6e9f0d7a4b2c5e8f1d3a6b9c2e5f8a1d4b7c0e3f6a9b2c5d8e1f4}
+  expiration-ms: 86400000
+
+# ── File storage ──────────────────────────────────────────────────────────────
+file:
+  upload-dir: ${FILE_UPLOAD_DIR:uploads}
+
+# ── Springdoc / Swagger UI ────────────────────────────────────────────────────
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    operationsSorter: method
+
+# ── Logging ───────────────────────────────────────────────────────────────────
+logging:
+  level:
+    com.petconnect: DEBUG
+    org.springframework.security: INFO

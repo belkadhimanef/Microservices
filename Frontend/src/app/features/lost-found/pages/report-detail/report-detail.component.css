@@ -1,0 +1,189 @@
+.page {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem;
+}
+
+.back-link {
+  display: inline-block;
+  color: #4f46e5;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  margin-bottom: 1.5rem;
+}
+.back-link:hover { text-decoration: underline; }
+
+.detail-layout {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.5rem;
+  align-items: start;
+}
+
+@media (max-width: 700px) {
+  .detail-layout { grid-template-columns: 1fr; }
+}
+
+/* Photos */
+.photos-col {}
+.main-photo img {
+  width: 100%;
+  border-radius: 12px;
+  object-fit: cover;
+  max-height: 360px;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+.main-photo img:hover { opacity: 0.9; }
+
+.photo-thumbs {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+  flex-wrap: wrap;
+}
+.thumb {
+  width: 72px;
+  height: 72px;
+  object-fit: cover;
+  border-radius: 8px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border 0.15s;
+}
+.thumb:hover { border-color: #4f46e5; }
+
+.no-photo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 240px;
+  background: #f9fafb;
+  border-radius: 12px;
+  font-size: 3rem;
+  color: #d1d5db;
+  gap: 0.5rem;
+}
+.no-photo p { font-size: 0.9rem; color: #9ca3af; }
+
+/* Info */
+.info-col {}
+
+.badges-row {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.badge {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+.badge-lost  { background: #fee2e2; color: #b91c1c; }
+.badge-found { background: #d1fae5; color: #065f46; }
+
+.status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.status-open   { background: #ede9fe; color: #4f46e5; }
+.status-closed { background: #f3f4f6; color: #6b7280; }
+
+.animal-name { margin: 0 0 0.25rem; font-size: 1.75rem; font-weight: 800; color: #111827; }
+.species     { margin: 0 0 1rem; font-size: 1rem; color: #6b7280; font-style: italic; }
+.description { color: #374151; line-height: 1.6; margin-bottom: 1.5rem; }
+
+.info-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+}
+.info-item   { display: flex; flex-direction: column; gap: 0.15rem; }
+.info-label  { font-size: 0.8rem; color: #9ca3af; font-weight: 500; }
+.info-value  { font-size: 0.95rem; color: #111827; font-weight: 500; }
+
+/* Actions */
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-secondary {
+  padding: 0.5rem 1.1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #fff;
+  color: #374151;
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s;
+}
+.btn-secondary:hover { background: #f3f4f6; }
+
+.btn-danger {
+  padding: 0.5rem 1.1rem;
+  border: none;
+  border-radius: 8px;
+  background: #4f46e5;
+  color: #fff;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-danger:hover:not(:disabled) { background: #4338ca; }
+.btn-danger:disabled { opacity: 0.6; cursor: default; }
+
+/* States */
+.state-box {
+  display: flex; flex-direction: column;
+  align-items: center; padding: 4rem 2rem;
+  color: #6b7280; gap: 1rem;
+}
+.spinner {
+  width: 36px; height: 36px;
+  border: 3px solid #e5e7eb;
+  border-top-color: #4f46e5;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.alert-error {
+  background: #fee2e2; color: #b91c1c;
+  border: 1px solid #fca5a5;
+  padding: 0.9rem 1.2rem; border-radius: 8px;
+}
+
+/* Lightbox */
+.lightbox {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: flex; align-items: center; justify-content: center;
+  z-index: 999; cursor: pointer;
+}
+.lightbox img {
+  max-width: 90vw; max-height: 90vh;
+  border-radius: 8px; cursor: default;
+}
+.lightbox-close {
+  position: absolute; top: 1.5rem; right: 1.5rem;
+  background: rgba(255,255,255,0.15);
+  border: none; color: #fff;
+  width: 40px; height: 40px; border-radius: 50%;
+  font-size: 1.1rem; cursor: pointer;
+  transition: background 0.15s;
+}
+.lightbox-close:hover { background: rgba(255,255,255,0.3); }
