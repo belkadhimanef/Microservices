@@ -1,0 +1,95 @@
+<div class="page">
+
+  <!-- Back -->
+  <a routerLink="/lost-found" class="back-link">← Back to reports</a>
+
+  @if (loading()) {
+    <div class="state-box"><div class="spinner"></div><p>Loading…</p></div>
+  }
+
+  @if (error()) {
+    <div class="alert-error">{{ error() }}</div>
+  }
+
+  @if (!loading() && report()) {
+    <div class="detail-layout">
+
+      <!-- Left column: photos -->
+      <div class="photos-col">
+        @if (report()!.photos.length > 0) {
+          <div class="main-photo">
+            <img [src]="report()!.photos[0].url" [alt]="report()!.nomAnimal" (click)="openPhoto(report()!.photos[0].url)" />
+          </div>
+          @if (report()!.photos.length > 1) {
+            <div class="photo-thumbs">
+              @for (photo of report()!.photos; track photo.id) {
+                <img class="thumb" [src]="photo.url" [alt]="report()!.nomAnimal" (click)="openPhoto(photo.url)" />
+              }
+            </div>
+          }
+        } @else {
+          <div class="no-photo">🐾<p>No photos</p></div>
+        }
+      </div>
+
+      <!-- Right column: info -->
+      <div class="info-col">
+        <div class="badges-row">
+          <span class="badge" [class.badge-lost]="report()!.type === 'LOST'" [class.badge-found]="report()!.type === 'FOUND'">
+            {{ report()!.type }}
+          </span>
+          <span class="status" [class.status-open]="report()!.statut === 'OPEN'" [class.status-closed]="report()!.statut === 'CLOSED'">
+            {{ report()!.statut }}
+          </span>
+        </div>
+
+        <h1 class="animal-name">{{ report()!.nomAnimal }}</h1>
+        <p class="species">{{ report()!.espece }}</p>
+
+        @if (report()!.description) {
+          <p class="description">{{ report()!.description }}</p>
+        }
+
+        <div class="info-grid">
+          @if (report()!.localisation) {
+            <div class="info-item">
+              <span class="info-label">📍 Location</span>
+              <span class="info-value">{{ report()!.localisation!.adresse }}</span>
+            </div>
+          }
+          @if (report()!.contact) {
+            <div class="info-item">
+              <span class="info-label">📞 Contact</span>
+              <span class="info-value">{{ report()!.contact }}</span>
+            </div>
+          }
+          <div class="info-item">
+            <span class="info-label">📅 Date</span>
+            <span class="info-value">{{ formatDate(report()!.dateSignalement) }}</span>
+          </div>
+        </div>
+
+        <!-- Owner actions -->
+        @if (isOwner) {
+          <div class="actions">
+            <a [routerLink]="['/lost-found/edit', report()!.id]" class="btn-secondary">✏️ Edit</a>
+            @if (report()!.statut === 'OPEN') {
+              <button class="btn-danger" [disabled]="closing()" (click)="closeReport()">
+                {{ closing() ? 'Closing…' : '✅ Mark as Closed' }}
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- Lightbox -->
+  @if (selectedPhoto()) {
+    <div class="lightbox" (click)="closePhoto()">
+      <img [src]="selectedPhoto()!" alt="Photo" (click)="$event.stopPropagation()" />
+      <button class="lightbox-close" (click)="closePhoto()">✕</button>
+    </div>
+  }
+
+</div>

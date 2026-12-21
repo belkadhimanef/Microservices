@@ -1,0 +1,116 @@
+<div class="page">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div class="header-text">
+      <h1>🐾 Lost &amp; Found</h1>
+      <p>Help reunite lost pets with their families</p>
+    </div>
+    <a routerLink="/lost-found/create" class="btn-primary">+ New Report</a>
+  </div>
+
+  <!-- Filters -->
+  <div class="filters">
+    <input
+      class="input"
+      type="text"
+      placeholder="Search by name or description…"
+      [(ngModel)]="keyword"
+      (keyup.enter)="search()"
+    />
+
+    <select class="select" [(ngModel)]="type">
+      <option value="">All types</option>
+      <option value="LOST">Lost</option>
+      <option value="FOUND">Found</option>
+    </select>
+
+    <input
+      class="input"
+      type="text"
+      placeholder="Species (dog, cat…)"
+      [(ngModel)]="espece"
+      (keyup.enter)="search()"
+    />
+
+    <select class="select" [(ngModel)]="statut">
+      <option value="">All statuses</option>
+      <option value="OPEN">Open</option>
+      <option value="CLOSED">Closed</option>
+    </select>
+
+    <button class="btn-primary" (click)="search()">Search</button>
+    <button class="btn-secondary" (click)="reset()">Reset</button>
+  </div>
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="state-box">
+      <div class="spinner"></div>
+      <p>Loading reports…</p>
+    </div>
+  }
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="alert-error">{{ error() }}</div>
+  }
+
+  <!-- Results -->
+  @if (!loading() && !error()) {
+    @if (reports().length === 0) {
+      <div class="state-box">
+        <span class="state-icon">🔍</span>
+        <p>No reports found. Try different filters.</p>
+      </div>
+    } @else {
+      <div class="grid">
+        @for (report of reports(); track report.id) {
+          <a class="card" [routerLink]="['/lost-found', report.id]">
+            <!-- Photo -->
+            <div class="card-photo">
+              @if (report.photos.length > 0) {
+                <img [src]="report.photos[0].url" [alt]="report.nomAnimal" />
+              } @else {
+                <div class="card-photo-placeholder">🐾</div>
+              }
+              <span class="badge" [class.badge-lost]="report.type === 'LOST'" [class.badge-found]="report.type === 'FOUND'">
+                {{ report.type }}
+              </span>
+            </div>
+
+            <!-- Info -->
+            <div class="card-body">
+              <h3 class="card-name">{{ report.nomAnimal }}</h3>
+              <p class="card-species">{{ report.espece }}</p>
+              @if (report.description) {
+                <p class="card-desc">{{ report.description | slice:0:80 }}{{ report.description.length > 80 ? '…' : '' }}</p>
+              }
+              <div class="card-footer">
+                @if (report.localisation) {
+                  <span class="card-location">📍 {{ report.localisation.adresse }}</span>
+                }
+                <span class="card-date">{{ formatDate(report.dateSignalement) }}</span>
+              </div>
+              <span class="status" [class.status-open]="report.statut === 'OPEN'" [class.status-closed]="report.statut === 'CLOSED'">
+                {{ report.statut }}
+              </span>
+            </div>
+          </a>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button class="page-btn" [disabled]="currentPage === 0" (click)="goToPage(currentPage - 1)">‹</button>
+          @for (p of pages; track p) {
+            <button class="page-btn" [class.active]="p === currentPage" (click)="goToPage(p)">{{ p + 1 }}</button>
+          }
+          <button class="page-btn" [disabled]="currentPage === totalPages - 1" (click)="goToPage(currentPage + 1)">›</button>
+        </div>
+      }
+    }
+  }
+
+</div>
