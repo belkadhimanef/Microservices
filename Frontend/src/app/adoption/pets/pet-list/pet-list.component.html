@@ -1,0 +1,119 @@
+<div class="page-container">
+
+  <!-- Header -->
+  <div class="page-header">
+    <div>
+      <h1 class="page-title">🐾 Find a Pet</h1>
+      <p class="page-subtitle">Browse pets available for adoption</p>
+    </div>
+    @if (isShelter) {
+      <div class="header-actions">
+        <a routerLink="/pets/shelter/my-pets" class="btn btn-secondary">My Listings</a>
+        <a routerLink="/pets/shelter/new" class="btn btn-primary">+ Add Pet</a>
+      </div>
+    } @else {
+      <a routerLink="/pets/my/requests" class="btn btn-secondary">My Requests</a>
+    }
+  </div>
+
+  <!-- Filters -->
+  <div class="filter-bar">
+    <div class="filter-group">
+      <label>Status</label>
+      <select [(ngModel)]="selectedStatus" (ngModelChange)="applyFilters()">
+        <option value="">All</option>
+        <option value="AVAILABLE">Available</option>
+        <option value="PENDING">Pending</option>
+        <option value="ADOPTED">Adopted</option>
+      </select>
+    </div>
+
+    <div class="filter-group">
+      <label>Type</label>
+      <select [(ngModel)]="selectedType" (ngModelChange)="applyFilters()">
+        <option value="">All types</option>
+        @for (t of petTypes; track t) {
+          <option [value]="t">{{ t | titlecase }}</option>
+        }
+      </select>
+    </div>
+
+    <button class="btn btn-ghost" (click)="resetFilters()">Reset</button>
+  </div>
+
+  <!-- Error -->
+  @if (error()) {
+    <div class="alert alert-error">⚠️ {{ error() }}</div>
+  }
+
+  <!-- Loading -->
+  @if (loading()) {
+    <div class="loading-grid">
+      @for (s of [1,2,3,4,5,6]; track s) {
+        <div class="skeleton-card"></div>
+      }
+    </div>
+  }
+
+  <!-- Results -->
+  @if (!loading() && !error()) {
+    @if (pets().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🐕</div>
+        <p>No pets found with these filters.</p>
+        <button class="btn btn-primary" (click)="resetFilters()">Show all available pets</button>
+      </div>
+    } @else {
+      <p class="result-count">{{ totalItems() }} pet{{ totalItems() !== 1 ? 's' : '' }} found</p>
+
+      <div class="pet-grid">
+        @for (pet of pets(); track pet.id) {
+          <a [routerLink]="['/pets', pet.id]" class="pet-card">
+            <div class="pet-image-wrapper">
+              @if (pet.imageUrl) {
+                <img [src]="pet.imageUrl" [alt]="pet.name" class="pet-image" />
+              } @else {
+                <div class="pet-image-placeholder">
+                  {{ pet.type === 'DOG' ? '🐕' : pet.type === 'CAT' ? '🐈' : pet.type === 'BIRD' ? '🦜' : pet.type === 'RABBIT' ? '🐇' : '🐾' }}
+                </div>
+              }
+              <span class="pet-status-badge {{ statusClass(pet.status) }}">{{ pet.status }}</span>
+            </div>
+
+            <div class="pet-info">
+              <h3 class="pet-name">{{ pet.name }}</h3>
+              <p class="pet-meta">
+                {{ pet.type | titlecase }}
+                @if (pet.breed) { · {{ pet.breed }} }
+                · {{ pet.gender === 'MALE' ? '♂' : '♀' }}
+                · {{ ageLabel(pet.ageMonths) }}
+              </p>
+              @if (pet.description) {
+                <p class="pet-desc">{{ pet.description }}</p>
+              }
+            </div>
+          </a>
+        }
+      </div>
+
+      <!-- Pagination -->
+      @if (totalPages() > 1) {
+        <div class="pagination">
+          <button class="btn btn-ghost" [disabled]="currentPage() === 0" (click)="goToPage(currentPage() - 1)">← Prev</button>
+
+          @for (p of pages(); track p) {
+            <button
+              class="btn page-btn"
+              [class.active]="p === currentPage()"
+              (click)="goToPage(p)">
+              {{ p + 1 }}
+            </button>
+          }
+
+          <button class="btn btn-ghost" [disabled]="currentPage() === totalPages() - 1" (click)="goToPage(currentPage() + 1)">Next →</button>
+        </div>
+      }
+    }
+  }
+
+</div>

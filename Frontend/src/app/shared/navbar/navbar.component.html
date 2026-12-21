@@ -1,0 +1,31 @@
+<nav class="navbar">
+  <a class="brand" routerLink="/">
+    <span class="brand-icon">🐾</span>
+    <span class="brand-name">PetConnect</span>
+  </a>
+
+  <ul class="nav-links">
+    @if (auth.isLoggedIn()) {
+      <li>
+        <span class="nav-greeting">
+          Hi, {{ auth.currentUser()?.firstName }}
+        </span>
+      </li>
+      <li>
+        <a routerLink="/profile" routerLinkActive="active">Profile</a>
+      </li>
+      <li>
+        <button class="btn-logout" (click)="logout()">Logout</button>
+      </li>
+    } @else {
+      <li>
+        <a routerLink="/login" routerLinkActive="active">Login</a>
+      </li>
+      <li>
+        <a routerLink="/register" routerLinkActive="active" class="btn-register">
+          Register
+        </a>
+      </li>
+    }
+  </ul>
+</nav>
