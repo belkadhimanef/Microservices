@@ -1,0 +1,4 @@
+com\petconnect\userservice\UserServiceTest.class
+com\petconnect\userservice\AuthServiceTest.class
+com\petconnect\userservice\AuthControllerIntegrationTest.class
+com\petconnect\userservice\JwtServiceTest.class

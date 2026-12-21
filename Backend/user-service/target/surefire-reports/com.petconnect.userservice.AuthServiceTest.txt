@@ -1,0 +1,91 @@
+-------------------------------------------------------------------------------
+Test set: com.petconnect.userservice.AuthServiceTest
+-------------------------------------------------------------------------------
+Tests run: 7, Failures: 0, Errors: 3, Skipped: 0, Time elapsed: 2.250 s <<< FAILURE! -- in com.petconnect.userservice.AuthServiceTest
+com.petconnect.userservice.AuthServiceTest.register_success_returnsToken -- Time elapsed: 1.846 s <<< ERROR!
+org.mockito.exceptions.misusing.PotentialStubbingProblem: 
+
+Strict stubbing argument mismatch. Please check:
+ - this invocation of 'generateToken' method:
+    jwtService.generateToken(
+    null,
+    "alice@example.com",
+    "USER"
+);
+    -> at com.petconnect.userservice.service.AuthService.register(AuthService.java:53)
+ - has following stubbing(s) with different arguments:
+    1. jwtService.generateToken(0L, "", "");
+      -> at com.petconnect.userservice.AuthServiceTest.register_success_returnsToken(AuthServiceTest.java:67)
+Typically, stubbing argument mismatch indicates user mistake when writing tests.
+Mockito fails early so that you can debug potential problem easily.
+However, there are legit scenarios when this exception generates false negative signal:
+  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+    Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+  - stubbed method is intentionally invoked with different arguments by code under test
+    Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+For more information see javadoc for PotentialStubbingProblem class.
+	at com.petconnect.userservice.security.JwtService.generateToken(JwtService.java:34)
+	at com.petconnect.userservice.service.AuthService.register(AuthService.java:53)
+	at com.petconnect.userservice.AuthServiceTest.register_success_returnsToken(AuthServiceTest.java:70)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+com.petconnect.userservice.AuthServiceTest.register_roleIsAlwaysUser -- Time elapsed: 0.135 s <<< ERROR!
+org.mockito.exceptions.misusing.PotentialStubbingProblem: 
+
+Strict stubbing argument mismatch. Please check:
+ - this invocation of 'generateToken' method:
+    jwtService.generateToken(
+    null,
+    "alice@example.com",
+    "USER"
+);
+    -> at com.petconnect.userservice.service.AuthService.register(AuthService.java:53)
+ - has following stubbing(s) with different arguments:
+    1. jwtService.generateToken(0L, "", "");
+      -> at com.petconnect.userservice.AuthServiceTest.register_roleIsAlwaysUser(AuthServiceTest.java:110)
+Typically, stubbing argument mismatch indicates user mistake when writing tests.
+Mockito fails early so that you can debug potential problem easily.
+However, there are legit scenarios when this exception generates false negative signal:
+  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+    Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+  - stubbed method is intentionally invoked with different arguments by code under test
+    Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+For more information see javadoc for PotentialStubbingProblem class.
+	at com.petconnect.userservice.security.JwtService.generateToken(JwtService.java:34)
+	at com.petconnect.userservice.service.AuthService.register(AuthService.java:53)
+	at com.petconnect.userservice.AuthServiceTest.register_roleIsAlwaysUser(AuthServiceTest.java:121)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
+com.petconnect.userservice.AuthServiceTest.register_passwordIsEncrypted -- Time elapsed: 0.126 s <<< ERROR!
+org.mockito.exceptions.misusing.PotentialStubbingProblem: 
+
+Strict stubbing argument mismatch. Please check:
+ - this invocation of 'generateToken' method:
+    jwtService.generateToken(
+    null,
+    "alice@example.com",
+    "USER"
+);
+    -> at com.petconnect.userservice.service.AuthService.register(AuthService.java:53)
+ - has following stubbing(s) with different arguments:
+    1. jwtService.generateToken(0L, "", "");
+      -> at com.petconnect.userservice.AuthServiceTest.register_passwordIsEncrypted(AuthServiceTest.java:89)
+Typically, stubbing argument mismatch indicates user mistake when writing tests.
+Mockito fails early so that you can debug potential problem easily.
+However, there are legit scenarios when this exception generates false negative signal:
+  - stubbing the same method multiple times using 'given().will()' or 'when().then()' API
+    Please use 'will().given()' or 'doReturn().when()' API for stubbing.
+  - stubbed method is intentionally invoked with different arguments by code under test
+    Please use default or 'silent' JUnit Rule (equivalent of Strictness.LENIENT).
+For more information see javadoc for PotentialStubbingProblem class.
+	at com.petconnect.userservice.security.JwtService.generateToken(JwtService.java:34)
+	at com.petconnect.userservice.service.AuthService.register(AuthService.java:53)
+	at com.petconnect.userservice.AuthServiceTest.register_passwordIsEncrypted(AuthServiceTest.java:100)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+
